@@ -1,9 +1,10 @@
-use std::path::PathBuf;
-
 use anyhow::Result;
 use clap::Parser;
 use reqwest::Client;
 
+use aoc::PuzzleId;
+
+// TODO rename pull_input
 #[tokio::main]
 async fn main() -> Result<()> {
     Args::parse().run().await
@@ -58,27 +59,5 @@ impl Args {
             .build()?;
 
         Ok(client)
-    }
-}
-
-struct PuzzleId {
-    pub year: u16,
-    pub day: u8,
-}
-
-impl PuzzleId {
-    fn url(&self) -> String {
-        format!(
-            "https://adventofcode.com/{}/day/{}/input",
-            self.year, self.day
-        )
-    }
-
-    fn input_file(&self) -> PathBuf {
-        PathBuf::from(format!("./inputs/{}/{}", self.year, self.day))
-    }
-
-    async fn download_input(&self, client: &Client) -> Result<String> {
-        Ok(client.get(self.url()).send().await?.text().await?)
     }
 }
