@@ -1,6 +1,6 @@
 use aoc::{Part, solve};
 
-fn load_solution(year: u32, day: u8, part: Part) -> u32 {
+fn load_solution(year: u32, day: u8, part: Part) -> i32 {
     let part = match part {
         Part::One => "a",
         Part::Two => "b",

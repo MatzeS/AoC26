@@ -48,9 +48,13 @@ pub enum Part {
     Two,
 }
 
-pub type Solution = (u32, u32);
+pub type Solution = (i32, i32);
 
-pub fn solve(_puzzle: PuzzleId, input: String) -> Solution {
+pub fn solve(puzzle: PuzzleId, input: String) -> Solution {
     // TODO generic over puzzle input
-    solutions::year2026::day01::solution(input)
+    if puzzle.year == 2026 {
+        solutions::year2026::day01::solution(input)
+    } else {
+        solutions::year2015::day01::solution(input)
+    }
 }
