@@ -22,3 +22,21 @@ pub fn solution(input: String) -> (i32, i32) {
 
     (a, b)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const TEST_INPUT: &'static str =
+        "57\n57\n55\n57\n76\n78\n57\n45\n43\n78\n43\n76\n43\n78\n57\n45\n57\n76\n43\n43\n76";
+
+    #[test]
+    fn test_part_one() {
+        assert_eq!(solution(TEST_INPUT.to_string()).0, 186276);
+    }
+
+    #[test]
+    fn test_part_two() {
+        assert_eq!(solution(TEST_INPUT.to_string()).1, 193050);
+    }
+}
