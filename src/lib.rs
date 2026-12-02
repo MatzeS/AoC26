@@ -53,7 +53,11 @@ pub type Solution = (i32, i32);
 pub fn solve(puzzle: PuzzleId, input: String) -> Solution {
     // TODO generic over puzzle input
     if puzzle.year == 2026 {
-        solutions::year2026::day01::solution(input)
+        match puzzle.day {
+            1 => solutions::year2026::day01::solution(input),
+            2 => solutions::year2026::day02::solution(input),
+            _ => panic!("unimplemented"),
+        }
     } else {
         solutions::year2015::day01::solution(input)
     }
