@@ -59,6 +59,10 @@ pub fn solve(puzzle: PuzzleId, input: String) -> Solution {
             _ => panic!("unimplemented"),
         }
     } else {
-        solutions::year2015::day01::solution(input)
+        match puzzle.day {
+            1 => solutions::year2015::day01::solution(input),
+            2 => solutions::year2015::day02::solution(input),
+            _ => panic!("unimplemented"),
+        }
     }
 }
