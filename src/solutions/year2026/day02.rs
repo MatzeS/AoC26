@@ -26,18 +26,26 @@ fn max_distance(input: &str) -> i32 {
         Color::Orange,
     ];
 
-    let colors = input
+    let mut color_counts = input
         .trim()
         .chars()
         .map(Color::from_char)
+        // TODO not linear time
         .sorted_by_key(|e| distance.iter().position(|p| e == p).unwrap())
-        .map(|c| c.to_char())
-        .collect::<String>();
+        .dedup_with_count()
+        .peekable();
 
-    // .collect::<Vec<_>>();
-    dbg!(&colors);
+    // Initial 6 for the first red light
+    let mut result: i32 = 6;
+    while let Some((count, color)) = color_counts.next() {
+        // TODO magic number 6
+        result += ((count as i32) - 1) * 6;
+        if let Some((_, next_color)) = color_counts.peek() {
+            result += color.distance_to(*next_color);
+        }
+    }
 
-    travel_distance(colors.as_str())
+    result
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -60,17 +68,6 @@ impl Color {
             'b' => Color::Blue,
             'v' => Color::Violet,
             _ => panic!("invalid input char"),
-        }
-    }
-
-    fn to_char(self) -> char {
-        match self {
-            Color::Red => 'r',
-            Color::Orange => 'o',
-            Color::Yellow => 'y',
-            Color::Green => 'g',
-            Color::Blue => 'b',
-            Color::Violet => 'v',
         }
     }
 
