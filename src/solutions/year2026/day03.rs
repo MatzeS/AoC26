@@ -72,20 +72,22 @@ impl Forest {
         // TODO what happens if size max is zero?
         let mut result = 0;
         for i in 1..=self.size().max_value() {
-            if self.is_square_at(coordinate, i) {
+        for rot in 1..self.size().max_value() {
+            if self.is_square_at(coordinate, i, rot) {
                 println!("Square at {coordinate:?}");
                 result += 1;
+            }
             }
         }
         return result;
     }
 
-    pub fn is_square_at(&self, coordinate: Coordinate, size: i32) -> bool {
+    pub fn is_square_at(&self, coordinate: Coordinate, size: i32, rotation: i32) -> bool {
         // println!("{coordinate:?} {size}");
-        self.is_tree_at(coordinate)
-            && self.is_tree_at(coordinate.plus_x(size))
-            && self.is_tree_at(coordinate.plus_y(size))
-            && self.is_tree_at(coordinate.plus_x(size).plus_y(size))
+        self.is_tree_at(coordinate.plus_x(rotation))
+            && self.is_tree_at(coordinate.plus_x(size).plus_y(rotation))
+            && self.is_tree_at(coordinate.plus_x(size-rotation).plus_y(size))
+            && self.is_tree_at(coordinate.plus_y(size).plus_y(-rotation))
     }
 }
 
