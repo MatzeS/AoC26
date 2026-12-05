@@ -13,6 +13,15 @@ fn part_one(buttons: Vec<Button>) -> i32 {
     output.append(&mut sequences_of_length_exactly(1, buttons.as_slice()));
     output.append(&mut sequences_of_length_exactly(2, buttons.as_slice()));
     output.append(&mut sequences_of_length_exactly(3, buttons.as_slice()));
+    output.append(&mut sequences_of_length_exactly(4, buttons.as_slice()));
+    output.append(&mut sequences_of_length_exactly(5, buttons.as_slice()));
+    output.append(&mut sequences_of_length_exactly(6, buttons.as_slice()));
+    output.append(&mut sequences_of_length_exactly(7, buttons.as_slice()));
+    output.append(&mut sequences_of_length_exactly(8, buttons.as_slice()));
+    output.append(&mut sequences_of_length_exactly(9, buttons.as_slice()));
+    output.append(&mut sequences_of_length_exactly(10, buttons.as_slice()));
+    output.append(&mut sequences_of_length_exactly(11, buttons.as_slice()));
+    // output.append(&mut sequences_of_length_exactly(12, buttons.as_slice()));
 
     let sequences = output;
 
@@ -23,66 +32,113 @@ fn part_one(buttons: Vec<Button>) -> i32 {
     }
 
     use itertools::Itertools;
-    reachables.iter().unique().sum::<u64>() as i32
+    let result = reachables.iter().unique().sum::<u64>();
+    println!("final reuslt: {result}");
+    result as i32
 }
 
 fn part_two(buttons: Vec<Button>) -> i32 {
     // depth first search over the button prefix graph
 
     let mut reachables = Vec::new();
-    let mut current_sequence: Vec<Button> = Vec::new();
 
-    loop {
-        // next is reached by appending an element
+    let mut search_queue: Vec<Vec<Button>> = Vec::new();
 
-        current_sequence.push(buttons.first().unwrap().to_owned());
+    for b in buttons.iter() {
+        search_queue.push(vec![*b]);
+    }
 
+    while let Some(element) = search_queue.pop() {
+        let current_sequence = element;
         let (value, safety) = sequence_value(current_sequence.as_slice());
-        println!(
-            "{} {} {}",
-            value,
-            safety,
-            current_sequence
-                .iter()
-                .map(|x| x.to_string())
-                .collect::<Vec<_>>()
-                .join(" ")
-        );
+        // println!(
+        //     "{} {} {}",
+        //     value,
+        //     safety,
+        //     current_sequence
+        //         .iter()
+        //         .map(|x| x.to_string())
+        //         .collect::<Vec<_>>()
+        //         .join(" ")
+        // );
 
         let new = !reachables.iter().contains(&value);
         if new {
+            println!("{value}");
             reachables.push(value);
         }
 
-        // if the button triggered the safety, there is no point in repressing it,
-        // so we continue
-        // or if we repeatedly pressed the same and didnt change the state
-        let len = current_sequence.len();
-        let last_same = len >= 2 && current_sequence.get(len - 1) == current_sequence.get(len - 2);
-        let rep_no_new = !new && last_same;
-        let cont = safety || rep_no_new;
-        dbg!(&last_same);
-        dbg!(&rep_no_new);
-        // if that position is valid continue
-        if cont {
-            // if that position is invalid, then pop it and decend by rotation the current element
-            current_sequence.pop();
-            if let Some(head) = current_sequence.pop() {
-                let index = buttons.iter().position(|&r| r == head).unwrap();
-                let next = buttons.get(index + 1);
-                if let Some(next) = next {
-                    current_sequence.push(*next);
-                } else {
-                    // if there is no button next, then the element is poped to undecend?
-                    continue;
-                }
-            } else {
-                // nothing left leave loop
-                break;
-            }
+        if safety {
+            continue;
+        }
+
+        if !new {
+            continue;
+        }
+
+        for b in buttons.iter() {
+            let mut next = current_sequence.clone();
+            next.push(*b);
+            search_queue.push(next);
         }
     }
 
+    //
+    // let mut current_sequence: Vec<Button> = Vec::new();
+    // current_sequence.push(buttons.first().unwrap().to_owned());
+    //
+    // loop {
+    //     let (value, safety) = sequence_value(current_sequence.as_slice());
+    //     println!(
+    //         "{} {} {}",
+    //         value,
+    //         safety,
+    //         current_sequence
+    //             .iter()
+    //             .map(|x| x.to_string())
+    //             .collect::<Vec<_>>()
+    //             .join(" ")
+    //     );
+    //
+    //     let new = !reachables.iter().contains(&value);
+    //     if new {
+    //         reachables.push(value);
+    //     }
+    //
+    //     if let Some(head) = current_sequence.pop() {
+    //         let index = buttons.iter().position(|&r| r == head).unwrap();
+    //         let next = buttons.get(index + 1);
+    //         if let Some(next) = next {
+    //             // this effectively rotates the current front position
+    //             current_sequence.push(*next);
+    //         } else {
+    //             // if the current front position has rotated through all elements
+    //             // then we need to iterate
+    //             continue;
+    //         }
+    //     } else {
+    //         panic!("nothign poped");
+    //     }
+    //
+    //     // next is reached by appending an element
+    //     current_sequence.push(buttons.first().unwrap().to_owned());
+    //
+    //     // if the button triggered the safety, there is no point in repressing it,
+    //     // so we continue
+    //     // or if we repeatedly pressed the same and didnt change the state
+    //     let len = current_sequence.len();
+    //     let last_same = len >= 2 && current_sequence.get(len - 1) == current_sequence.get(len - 2);
+    //     let rep_no_new = !new && last_same;
+    //     let cont = safety || rep_no_new;
+    //     dbg!(&last_same);
+    //     dbg!(&rep_no_new);
+    //     // if that position is valid continue
+    //     if cont {
+    //         // if that position is invalid, then pop it and decend by rotation the current element
+    //         current_sequence.pop();
+    //     }
+    // }
+    //
     use itertools::Itertools;
     reachables.iter().unique().sum::<u64>() as i32
 }
